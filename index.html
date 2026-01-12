@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DL Seminar — Key Terms Practice (EN/ES)</title>
+
+  <style>
+    :root{
+      --primary-blue:#007bff;
+      --dark-blue:#0056b3;
+      --green:#28a745;
+      --red:#dc3545;
+      --yellow:#f0ad4e;
+
+      --bg-color:#f0f4f8;
+      --container-bg:#ffffff;
+      --text-color:#333;
+      --header-bg:linear-gradient(135deg,var(--primary-blue),var(--dark-blue));
+      --tab-bg:#f1f1f1;
+      --tab-active-bg:var(--primary-blue);
+      --tab-text:#555;
+      --tab-active-text:#ffffff;
+      --border-color:#dee2e6;
+      --light-gray-bg:#f8f9fa;
+      --muted:#6c757d;
+
+      --ok-bg:#d4edda;
+      --bad-bg:#f8d7da;
+      --warn-bg:#fff3cd;
+    }
+
+    body.dark-mode{
+      --bg-color:#121212;
+      --container-bg:#1e1e1e;
+      --text-color:#e0e0e0;
+      --header-bg:#1e1e1e;
+      --tab-bg:#333;
+      --tab-active-bg:var(--primary-blue);
+      --tab-text:#bbb;
+      --tab-active-text:#ffffff;
+      --border-color:#444;
+      --light-gray-bg:#2a2a2a;
+      --muted:#b7bcc2;
+
+      --ok-bg:rgba(40,167,69,.25);
+      --bad-bg:rgba(220,53,69,.25);
+      --warn-bg:rgba(240,173,78,.22);
+    }
+
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.6;
+      background-color:var(--bg-color);
+      color:var(--text-color);
+      margin:0;
+      padding:20px;
+      transition:background-color .3s,color .3s;
+    }
+    .container{
+      max-width:1000px;
+      margin:0 auto;
+      background-color:var(--container-bg);
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,.07);
+      overflow:hidden;
+      transition:background-color .3s;
+    }
+    header{
+      background:var(--header-bg);
+      color:white;
+      padding:20px 35px;
+      text-align:center;
+      position:relative;
+    }
+    header h1{ margin:0; font-size:2.2em; }
+    header p{ font-size:1.1em; opacity:.95; margin:6px 0 0; }
+
+    .header-controls{
+      position:absolute;
+      top:15px;
+      right:15px;
+      display:flex;
+      gap:10px;
+    }
+    .control-button{
+      background:rgba(255,255,255,.2);
+      border:1px solid rgba(255,255,255,.7);
+      color:white;
+      padding:6px 10px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:.9em;
+      font-weight:900;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .control-button:hover{ background:rgba(255,255,255,.4); }
+
+    .main-tab-nav{
+      display:flex;
+      background-color:var(--tab-bg);
+      border-bottom:3px solid var(--dark-blue);
+    }
+    .main-tab-nav button{
+      background-color:inherit;
+      border:none;
+      outline:none;
+      cursor:pointer;
+      padding:16px 18px;
+      transition:.3s;
+      font-size:1.05em;
+      font-weight:900;
+      color:var(--tab-text);
+      flex-grow:1;
+      white-space:nowrap;
+    }
+    .main-tab-nav button:hover{ background-color:var(--border-color); }
+    .main-tab-nav button.active{ background-color:var(--tab-active-bg); color:var(--tab-active-text); }
+
+    .main-tab-content{ display:none; padding:28px; animation:fadeIn .5s; }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+    h2{ color:var(--primary-blue); border-bottom:2px solid var(--primary-blue); padding-bottom:6px; font-size:1.75em; margin-top:0; }
+    h3{ color:var(--green); font-size:1.25em; margin-top:0; }
+    .accent{ color:var(--primary-blue); font-weight:900; }
+
+    /* Glossary */
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin:14px 0 18px;
+    }
+    .search{
+      flex:1 1 280px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .search input{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid var(--border-color);
+      border-radius:8px;
+      background:var(--light-gray-bg);
+      color:var(--text-color);
+      outline:none;
+    }
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:flex-end;
+    }
+    .pill{
+      border:1px solid var(--border-color);
+      background:transparent;
+      color:var(--text-color);
+      padding:7px 10px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:.9em;
+      user-select:none;
+    }
+    .pill.active{
+      background:var(--primary-blue);
+      color:white;
+      border-color:var(--primary-blue);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:14px;
+    }
+    .card{
+      background:var(--light-gray-bg);
+      border:1px solid var(--border-color);
+      border-radius:12px;
+      padding:14px 14px 12px;
+    }
+    .card .term{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .term .label{
+      font-size:1.05em;
+      font-weight:1000;
+      letter-spacing:.2px;
+    }
+    .term .tag{
+      font-size:.78em;
+      font-weight:1000;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--border-color);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .def{ margin:0; }
+    .example{
+      margin:10px 0 0;
+      font-size:.95em;
+      color:var(--muted);
+      border-top:1px dashed var(--border-color);
+      padding-top:10px;
+    }
+
+    /* Buttons */
+    .button-primary{
+      background-color:var(--primary-blue);
+      color:white;
+      border:none;
+      padding:10px 16px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:1em;
+      font-weight:1000;
+      transition:background-color .2s;
+    }
+    .button-primary:hover{ background-color:var(--dark-blue); }
+    .button-secondary{
+      background-color:#6c757d;
+      color:white;
+      border:none;
+      padding:9px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:.95em;
+      font-weight:900;
+    }
+    .button-tertiary{
+      background-color:transparent;
+      color:var(--text-color);
+      border:1px solid var(--border-color);
+      padding:9px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:.95em;
+      font-weight:900;
+    }
+    .button-tertiary:hover{ background-color:rgba(0,0,0,.03); }
+    body.dark-mode .button-tertiary:hover{ background-color:rgba(255,255,255,.05); }
+
+    /* Quiz */
+    .quiz-section{ margin-bottom:22px; padding-bottom:22px; border-bottom:2px dashed var(--border-color); }
+    .section-header{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+    .refresh-btn{ font-size:.92em; padding:7px 10px; }
+    .quiz-question{ margin-bottom:16px; background:var(--light-gray-bg); padding:14px; border-radius:10px; border:1px solid var(--border-color); }
+    .quiz-question p{ font-size:1.08em; margin:0 0 10px; }
+    .quiz-question button{
+      background-color:var(--primary-blue);
+      color:white;
+      border:none;
+      padding:10px 12px;
+      margin:6px 8px 0 0;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:1em;
+      font-weight:900;
+    }
+    .quiz-question button:hover{ background-color:var(--dark-blue); }
+    .feedback{ font-weight:1000; margin-left:10px; }
+    .correct{ color:var(--green); }
+    .incorrect{ color:var(--red); }
+    .explanation-text{
+      font-size:.95em;
+      color:var(--text-color);
+      margin-top:10px;
+      padding:10px;
+      background:rgba(0,0,0,.04);
+      border-radius:8px;
+      border:1px dashed var(--border-color);
+    }
+    body.dark-mode .explanation-text{ background:rgba(255,255,255,.06); }
+
+    .tts-icon{
+      font-size:1.1em;
+      cursor:pointer;
+      margin-left:8px;
+      display:inline-block;
+      transition:transform .2s;
+      user-select:none;
+    }
+    .tts-icon:hover{ transform:scale(1.15); }
+
+    .small-note{
+      font-size:.95em;
+      color:var(--muted);
+      background:var(--light-gray-bg);
+      border:1px dashed var(--border-color);
+      padding:10px 12px;
+      border-radius:10px;
+      margin:12px 0 16px;
+    }
+    .score-pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--border-color);
+      background:rgba(0,0,0,.02);
+      padding:7px 10px;
+      border-radius:999px;
+      font-weight:1000;
+      color:var(--text-color);
+    }
+    body.dark-mode .score-pill{ background:rgba(255,255,255,.05); }
+
+    /* Drag & Drop */
+    .sorter-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:14px;
+      margin-top:14px;
+    }
+    .dropzone{
+      min-height:190px;
+      background:var(--light-gray-bg);
+      border:3px dashed var(--border-color);
+      border-radius:12px;
+      padding:10px;
+    }
+    .dropzone.drag-over{ background-color:rgba(0,0,0,.03); border-color:var(--primary-blue); }
+    body.dark-mode .dropzone.drag-over{ background-color:rgba(255,255,255,.04); }
+    .dropzone h4{ text-align:center; margin:6px 0 10px; }
+    #items-to-sort{ margin-top:14px; padding:12px; background:var(--tab-bg); border-radius:12px; }
+    .draggable{
+      background-color:var(--container-bg);
+      border:1px solid var(--border-color);
+      padding:10px 10px;
+      margin-bottom:8px;
+      border-radius:10px;
+      cursor:grab;
+      font-weight:900;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+    }
+    .draggable.dragging{ opacity:.55; border:2px dashed var(--primary-blue); }
+    .drag-explanation{
+      font-size:.86em;
+      color:var(--muted);
+      margin-top:6px;
+      padding-top:6px;
+      border-top:1px dashed var(--border-color);
+      font-weight:700;
+    }
+
+    /* Flashcards */
+    .flashcard-app{ display:flex; flex-direction:column; align-items:center; }
+    .flashcard-container{ width:92%; max-width:560px; height:320px; perspective:1000px; margin-bottom:18px; }
+    .flashcard{
+      width:100%; height:100%; position:relative; transform-style:preserve-3d;
+      transition:transform .6s; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,.1); border-radius:14px;
+    }
+    .flashcard.is-flipped{ transform:rotateY(180deg); }
+    .card-face{
+      position:absolute; width:100%; height:100%;
+      backface-visibility:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:24px;
+      font-size:1.35em;
+      border-radius:14px;
+      box-sizing:border-box;
+      white-space:normal;
+      word-break:break-word;
+    }
+    .card-front{ background:var(--container-bg); border:2px solid var(--primary-blue); color:var(--text-color); }
+    .card-back{ background:var(--light-gray-bg); border:2px solid var(--green); color:var(--text-color); transform:rotateY(180deg); }
+    .card-back p{ margin:12px 0 0; font-size:.85em; color:var(--muted); }
+    .flashcard-nav{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+
+    /* Crossword */
+    .crossword-wrap{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+    .crossword-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .crossword-grid{
+      display:grid;
+      gap:2px;
+      width:min(520px, 100%);
+      background:var(--border-color);
+      padding:2px;
+      border-radius:12px;
+    }
+    .cw-cell{
+      width:32px;
+      height:32px;
+      background:var(--container-bg);
+      border-radius:6px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+    .cw-cell.black{ background:var(--tab-bg); }
+    .cw-cell input{
+      width:100%;
+      height:100%;
+      border:none;
+      background:transparent;
+      text-align:center;
+      font-size:1em;
+      font-weight:1000;
+      color:var(--text-color);
+      outline:none;
+      text-transform:uppercase;
+    }
+    .cw-num{
+      position:absolute;
+      top:2px;
+      left:4px;
+      font-size:.62em;
+      font-weight:1000;
+      color:var(--muted);
+      pointer-events:none;
+    }
+    .cw-legend{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      align-items:start;
+    }
+    .cw-legend h4{
+      margin:0 0 6px;
+      font-size:1.05em;
+      color:var(--primary-blue);
+    }
+    .cw-legend ol{
+      margin:0;
+      padding-left:18px;
+    }
+    .cw-legend li{
+      margin-bottom:8px;
+      font-size:.95em;
+    }
+    .cw-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    /* Line of Reasoning Puzzle */
+    .lor-wrap{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+    .lor-board{
+      background:var(--light-gray-bg);
+      border:1px solid var(--border-color);
+      border-radius:12px;
+      padding:12px;
+    }
+    .lor-row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:10px;
+    }
+    .lor-prompt{
+      margin:0;
+      font-weight:900;
+    }
+    .lor-hint{
+      margin:0;
+      color:var(--muted);
+      font-size:.95em;
+    }
+    .lor-drop{
+      border:2px dashed var(--border-color);
+      border-radius:12px;
+      padding:10px;
+      min-height:56px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .lor-drop.drag-over{ border-color:var(--primary-blue); background:rgba(0,0,0,.03); }
+    body.dark-mode .lor-drop.drag-over{ background:rgba(255,255,255,.04); }
+    .lor-tile{
+      background:var(--container-bg);
+      border:1px solid var(--border-color);
+      border-radius:12px;
+      padding:10px 12px;
+      font-weight:1000;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      cursor:grab;
+      user-select:none;
+    }
+    .lor-tile small{
+      font-weight:900;
+      color:var(--muted);
+    }
+    .lor-tile.dragging{ opacity:.55; border:2px dashed var(--primary-blue); }
+    .lor-result{
+      margin-top:10px;
+      font-weight:1000;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="header-controls">
+        <button id="lang-toggle" class="control-button" aria-label="Language toggle">
+          <span id="lang-label">EN</span><span style="opacity:.9;" data-lang-key="lang_toggle_label">Language</span>
+        </button>
+        <button id="theme-toggle" class="control-button" aria-label="Theme toggle">
+          <span>☀️/🌙</span><span data-lang-key="theme_toggle_label">Theme</span>
+        </button>
+      </div>
+      <h1 data-lang-key="header_title">DL Seminar — Key Terms</h1>
+      <p data-lang-key="header_subtitle">Study + Practice (Quiz • Sorter • Flashcards)</p>
+    </header>
+
+    <nav class="main-tab-nav">
+      <button class="main-tab-link active" onclick="changeMainTab(event,'tab-glossary')" data-lang-key="tab_glossary">📘 Glossary</button>
+      <button class="main-tab-link" onclick="changeMainTab(event,'tab-quiz')" data-lang-key="tab_quiz">🧠 Quiz</button>
+      <button class="main-tab-link" onclick="changeMainTab(event,'tab-sorter')" data-lang-key="tab_sorter">🧩 Sorter</button>
+      <button class="main-tab-link" onclick="changeMainTab(event,'tab-flashcards')" data-lang-key="tab_flashcards">📇 Flashcards</button>
+    </nav>
+
+    <main>
+      <div id="tab-glossary" class="main-tab-content" style="display:block;">
+        <h2 data-lang-key="glossary_title">Glossary (Study Guide)</h2>
+
+        <div class="toolbar">
+          <div class="search">
+            <input id="searchBox" type="text" placeholder="Search term…" />
+          </div>
+          <div class="pill-row" id="pillRow"></div>
+        </div>
+
+        <div class="small-note" data-lang-key="glossary_note">
+          Tip: Use the pills to filter by category. Click “Sorter” to practice grouping terms. Use “Quiz” for fast checks.
+        </div>
+
+        <div class="cards" id="glossaryCards"></div>
+      </div>
+
+      <div id="tab-quiz" class="main-tab-content">
+        <h2 data-lang-key="quiz_title">Quick Quiz (Definition → Term)</h2>
+
+        <div class="quiz-section">
+          <div class="section-header">
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <h3 style="margin:0;" data-lang-key="quiz_subtitle">Answer 5 questions. Then generate a new set.</h3>
+              <span class="score-pill" id="quizScorePill">0/5</span>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="generate-quiz" class="button-secondary refresh-btn" data-lang-key="btn_new_quiz">New Quiz</button>
+              <button id="reset-quiz" class="button-tertiary refresh-btn" data-lang-key="btn_reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="small-note" data-lang-key="quiz_note">
+            Recommended mode: You see a definition, you choose the correct term. (Great for AP-style precision.)
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+
+        <div class="quiz-section">
+          <div class="section-header">
+            <h3 data-lang-key="cross_title">🧩 Crossword (Terms)</h3>
+            <div class="cw-actions">
+              <button id="cw-new" class="button-secondary refresh-btn" data-lang-key="btn_new_crossword">New Crossword</button>
+              <button id="cw-check" class="button-primary" data-lang-key="btn_check_crossword">Check</button>
+              <button id="cw-reveal" class="button-tertiary" data-lang-key="btn_reveal">Reveal</button>
+            </div>
+          </div>
+
+          <div class="small-note" data-lang-key="cross_note">
+            Fill the grid with the terms. Use the clues (definitions). No spaces; write in CAPITAL letters.
+          </div>
+
+          <div class="crossword-wrap">
+            <div class="crossword-top">
+              <div id="crosswordGrid" class="crossword-grid" aria-label="Crossword grid"></div>
+              <div id="cwStatus" class="lor-result"></div>
+            </div>
+
+            <div class="cw-legend">
+              <div>
+                <h4 data-lang-key="cross_across">Across</h4>
+                <ol id="cwAcross"></ol>
+              </div>
+              <div>
+                <h4 data-lang-key="cross_down">Down</h4>
+                <ol id="cwDown"></ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-section" style="border-bottom:none; margin-bottom:0; padding-bottom:0;">
+          <div class="section-header">
+            <h3 data-lang-key="lor_title">🧠 Line of Reasoning Puzzle</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="lor-new" class="button-secondary refresh-btn" data-lang-key="btn_new_lor">New Puzzle</button>
+              <button id="lor-check" class="button-primary" data-lang-key="btn_check_lor">Check</button>
+              <button id="lor-hint" class="button-tertiary refresh-btn" data-lang-key="btn_hint">Hint</button>
+            </div>
+          </div>
+
+          <div class="small-note" data-lang-key="lor_note">
+            Drag the tiles to build a logical sequence. Goal: thesis → reasons → evidence → commentary → conclusion (and, when included, counterargument → refutation).
+          </div>
+
+          <div class="lor-wrap">
+            <div class="lor-board">
+              <div class="lor-row">
+                <p class="lor-prompt" id="lorPrompt"></p>
+                <p class="lor-hint" id="lorHintText"></p>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr; gap:10px;">
+                <div>
+                  <div class="accent" data-lang-key="lor_pool_label">Tiles</div>
+                  <div id="lorPool" class="lor-drop"></div>
+                </div>
+                <div>
+                  <div class="accent" data-lang-key="lor_build_label">Build your line of reasoning (top → bottom)</div>
+                  <div id="lorBuild" class="lor-drop"></div>
+                </div>
+              </div>
+
+              <div id="lorResult" class="lor-result"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-sorter" class="main-tab-content">
+        <h2 data-lang-key="sorter_title">Sorter (Drag & Drop)</h2>
+
+        <div class="quiz-section" style="border-bottom:none; padding-bottom:0; margin-bottom:0;">
+          <div class="section-header">
+            <h3 data-lang-key="sorter_subtitle">Drag each term to the category it best matches.</h3>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="generate-drag" class="button-secondary refresh-btn" data-lang-key="btn_new_sorter">New Sorter</button>
+              <button id="reset-sorter" class="button-tertiary refresh-btn" data-lang-key="btn_reset">Reset</button>
+            </div>
+          </div>
+
+          <p data-lang-key="sorter_desc">Goal: Sort correctly, then check to see feedback and explanations.</p>
+
+          <div id="items-to-sort">
+            <p><strong data-lang-key="sorter_items">Drag these terms:</strong></p>
+            <div id="drag-items-pool"></div>
+          </div>
+
+          <div class="sorter-container">
+            <div class="dropzone" id="zone-arg">
+              <h4 data-lang-key="zone_arg">🧠 Argumentation</h4>
+            </div>
+            <div class="dropzone" id="zone-src">
+              <h4 data-lang-key="zone_src">📚 Sources & Text</h4>
+            </div>
+            <div class="dropzone" id="zone-research">
+              <h4 data-lang-key="zone_research">🔎 Inquiry & Research</h4>
+            </div>
+            <div class="dropzone" id="zone-integrity">
+              <h4 data-lang-key="zone_integrity">⚖️ Integrity & Logic</h4>
+            </div>
+            <div class="dropzone" id="zone-tech">
+              <h4 data-lang-key="zone_tech">🤖 Technology</h4>
+            </div>
+          </div>
+
+          <button id="check-drag-btn" class="button-primary" style="margin-top:16px;" data-lang-key="btn_check_sorter">Check Sorter</button>
+          <div id="drag-feedback" style="margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div id="tab-flashcards" class="main-tab-content">
+        <h2 data-lang-key="flash_title">Interactive Flashcards</h2>
+        <p style="text-align:center; color:var(--muted);" data-lang-key="flash_desc">
+          Click the card to flip it. Use the buttons to navigate.
+        </p>
+
+        <div class="flashcard-app">
+          <div class="flashcard-container">
+            <div class="flashcard" id="flashcard">
+              <div class="card-face card-front" id="card-front"></div>
+              <div class="card-face card-back" id="card-back"></div>
+            </div>
+          </div>
+
+          <div class="flashcard-nav">
+            <button onclick="prevCard()" class="button-secondary" data-lang-key="flash_btn_prev">Previous</button>
+            <button onclick="flipCard()" class="button-primary" data-lang-key="flash_btn_flip">Flip</button>
+            <button onclick="nextCard()" class="button-secondary" data-lang-key="flash_btn_next">Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  
+  <script>
+    const uiStrings = {
+      en: {
+        header_title: "DL Seminar — Key Terms",
+        header_subtitle: "Study + Practice (Quiz • Sorter • Flashcards)",
+        tab_glossary: "📘 Glossary",
+        tab_quiz: "🧠 Quiz",
+        tab_sorter: "🧩 Sorter",
+        tab_flashcards: "📇 Flashcards",
+
+        lang_toggle_label: "Language",
+        theme_toggle_label: "Theme",
+
+        glossary_title: "Glossary (Study Guide)",
+        glossary_note: "Tip: Use the pills to filter by category. Click “Sorter” to practice grouping terms. Use “Quiz” for fast checks.",
+
+        quiz_title: "Quick Quiz (Definition → Term)",
+        quiz_subtitle: "Answer 5 questions. Then generate a new set.",
+        quiz_note: "Recommended mode: You see a definition, you choose the correct term. (Great for AP-style precision.)",
+
+        sorter_title: "Sorter (Drag & Drop)",
+        sorter_subtitle: "Drag each term to the category it best matches.",
+        sorter_desc: "Goal: Sort correctly, then check to see feedback and explanations.",
+        sorter_items: "Drag these terms:",
+        zone_arg: "🧠 Argumentation",
+        zone_src: "📚 Sources & Text",
+        zone_research: "🔎 Inquiry & Research",
+        zone_integrity: "⚖️ Integrity & Logic",
+        zone_tech: "🤖 Technology",
+
+        btn_new_quiz: "New Quiz",
+        btn_new_sorter: "New Sorter",
+        btn_check_sorter: "Check Sorter",
+        btn_reset: "Reset",
+        btn_reveal: "Reveal",
+
+        flash_title: "Interactive Flashcards",
+        flash_desc: "Click the card to flip it. Use the buttons to navigate.",
+        flash_btn_prev: "Previous",
+        flash_btn_flip: "Flip",
+        flash_btn_next: "Next",
+
+        feedback_correct: "Correct! 👍",
+        feedback_incorrect: "Try again. 😕",
+        feedback_sorter_perfect: "Excellent! All categories are correct!",
+        feedback_sorter_errors: "You have {correct} of {total} correct. Check the red ones!",
+        pill_all: "All",
+        search_placeholder: "Search term…",
+        label_definition: "Definition",
+        label_example: "Example",
+        label_explanation: "Explanation",
+        tts_title: "Read aloud",
+
+        cross_title: "🧩 Crossword (Terms)",
+        cross_note: "Fill the grid with the terms. Use the clues (definitions). No spaces; write in CAPITAL letters.",
+        cross_across: "Across",
+        cross_down: "Down",
+        btn_new_crossword: "New Crossword",
+        btn_check_crossword: "Check",
+        cross_ok: "Nice! Crossword looks correct.",
+        cross_notyet: "Not yet. Keep going!",
+
+        lor_title: "🧠 Line of Reasoning Puzzle",
+        lor_note: "Drag the tiles to build a logical sequence. Goal: thesis → reasons → evidence → commentary → conclusion (and, when included, counterargument → refutation).",
+        btn_new_lor: "New Puzzle",
+        btn_check_lor: "Check",
+        btn_hint: "Hint",
+        lor_pool_label: "Tiles",
+        lor_build_label: "Build your line of reasoning (top → bottom)",
+        lor_correct: "Excellent! Your line of reasoning is coherent.",
+        lor_incorrect: "Almost. Re-check the order (especially where evidence and commentary go).",
+        lor_hint_prefix: "Hint:",
+        lor_hint_default: "Start with the thesis. Then place evidence right after the claim it supports."
+      },
+      es: {
+        header_title: "DL Seminar — Términos Clave",
+        header_subtitle: "Estudia + Practica (Cuestionario • Clasificador • Tarjetas)",
+        tab_glossary: "📘 Glosario",
+        tab_quiz: "🧠 Cuestionario",
+        tab_sorter: "🧩 Clasificador",
+        tab_flashcards: "📇 Tarjetas",
+
+        lang_toggle_label: "Idioma",
+        theme_toggle_label: "Tema",
+
+        glossary_title: "Glosario (Guía de Estudio)",
+        glossary_note: "Tip: Usa los filtros para ver categorías. Ve a “Clasificador” para agrupar términos. Usa “Cuestionario” para chequeos rápidos.",
+
+        quiz_title: "Cuestionario Rápido (Definición → Término)",
+        quiz_subtitle: "Responde 5 preguntas. Luego genera un nuevo set.",
+        quiz_note: "Modo recomendado: ves una definición y eliges el término correcto. (Excelente para precisión estilo AP.)",
+
+        sorter_title: "Clasificador (Arrastrar y Soltar)",
+        sorter_subtitle: "Arrastra cada término a la categoría que mejor corresponde.",
+        sorter_desc: "Meta: clasifica correctamente y luego revisa para ver feedback y explicaciones.",
+        sorter_items: "Arrastra estos términos:",
+        zone_arg: "🧠 Argumentación",
+        zone_src: "📚 Fuentes y Texto",
+        zone_research: "🔎 Indagación e Investigación",
+        zone_integrity: "⚖️ Integridad y Lógica",
+        zone_tech: "🤖 Tecnología",
+
+        btn_new_quiz: "Nuevo Cuestionario",
+        btn_new_sorter: "Nuevo Clasificador",
+        btn_check_sorter: "Revisar Clasificador",
+        btn_reset: "Reiniciar",
+        btn_reveal: "Revelar",
+
+        flash_title: "Tarjetas Interactivas",
+        flash_desc: "Haz clic en la tarjeta para voltearla. Usa los botones para navegar.",
+        flash_btn_prev: "Anterior",
+        flash_btn_flip: "Voltear",
+        flash_btn_next: "Siguiente",
+
+        feedback_correct: "¡Correcto! 👍",
+        feedback_incorrect: "Inténtalo de nuevo. 😕",
+        feedback_sorter_perfect: "¡Excelente! ¡Todas las categorías son correctas!",
+        feedback_sorter_errors: "Tienes {correct} de {total} correctas. ¡Revisa las rojas!",
+        pill_all: "Todo",
+        search_placeholder: "Buscar término…",
+        label_definition: "Definición",
+        label_example: "Ejemplo",
+        label_explanation: "Explicación",
+        tts_title: "Leer en voz alta",
+
+        cross_title: "🧩 Crucigrama (Términos)",
+        cross_note: "Llena la cuadrícula con los términos. Usa las pistas (definiciones). Sin espacios; escribe en MAYÚSCULAS.",
+        cross_across: "Horizontal",
+        cross_down: "Vertical",
+        btn_new_crossword: "Nuevo Crucigrama",
+        btn_check_crossword: "Revisar",
+        cross_ok: "¡Muy bien! El crucigrama parece correcto.",
+        cross_notyet: "Todavía no. ¡Sigue intentando!",
+
+        lor_title: "🧠 Rompecabezas: Línea de Razonamiento",
+        lor_note: "Arrastra las piezas para construir una secuencia lógica. Meta: tesis → razones → evidencia → comentario → conclusión (y, si aplica, contraargumento → refutación).",
+        btn_new_lor: "Nuevo Puzzle",
+        btn_check_lor: "Revisar",
+        btn_hint: "Pista",
+        lor_pool_label: "Piezas",
+        lor_build_label: "Construye tu línea de razonamiento (arriba → abajo)",
+        lor_correct: "¡Excelente! Tu línea de razonamiento es coherente.",
+        lor_incorrect: "Casi. Revisa el orden (especialmente dónde va la evidencia y el comentario).",
+        lor_hint_prefix: "Pista:",
+        lor_hint_default: "Empieza con la tesis. Luego coloca la evidencia justo después de la afirmación que apoya."
+      }
+    };
+
+    // Start in Spanish to avoid any mixed UI on load.
+    let currentLanguage = "es";
+
+    const termBank = [
+      { key:"argument", category:"Argumentation",
+        term_en:"argument", term_es:"argumento",
+        def_en:"A claim or thesis that conveys a perspective developed through a line of reasoning and supported by evidence.",
+        def_es:"Una afirmación o tesis que transmite una perspectiva desarrollada mediante una línea de razonamiento y respaldada por evidencia.",
+        ex_en:"Argument: “School start times should be later because sleep improves learning.”",
+        ex_es:"Argumento: “La hora de entrada debería ser más tarde porque dormir más mejora el aprendizaje.”"
+      },
+      { key:"assumption", category:"Integrity & Logic",
+        term_en:"assumption", term_es:"suposición",
+        def_en:"A belief regarded as true and often unstated.",
+        def_es:"Una creencia considerada verdadera y a menudo no expresada.",
+        ex_en:"Assumption: “Everyone has equal access to the internet.”",
+        ex_es:"Suposición: “Todos tienen el mismo acceso a internet.”"
+      },
+      { key:"author", category:"Sources & Text",
+        term_en:"author", term_es:"autor/a",
+        def_en:"One who creates a work that conveys a perspective and can be examined.",
+        def_es:"Quien crea una obra (artículo, estudio, discurso, obra artística, etc.) que transmite una perspectiva y puede analizarse.",
+        ex_en:"The author of a study explains the methods and results.",
+        ex_es:"El/la autor/a de un estudio explica los métodos y resultados."
+      },
+      { key:"bias", category:"Integrity & Logic",
+        term_en:"bias", term_es:"sesgo",
+        def_en:"A personal opinion, belief, or value that may influence one’s judgment, perspective, or claim.",
+        def_es:"Una opinión, creencia o valor personal que puede influir en el juicio, la perspectiva o la afirmación.",
+        ex_en:"Bias: A company blog may favor its own product.",
+        ex_es:"Sesgo: Un blog de empresa puede favorecer su propio producto."
+      },
+      { key:"claim", category:"Argumentation",
+        term_en:"claim", term_es:"afirmación",
+        def_en:"A statement made about an issue that asserts a perspective.",
+        def_es:"Una declaración sobre un asunto que sostiene una perspectiva.",
+        ex_en:"Claim: “AI should be used in schools with clear guidelines.”",
+        ex_es:"Afirmación: “La IA debería usarse en la escuela con reglas claras.”"
+      },
+      { key:"commentary", category:"Argumentation",
+        term_en:"commentary", term_es:"comentario (análisis)",
+        def_en:"Discussion and analysis of evidence in relation to the claim which may identify patterns, describe trends, and/or explain relationships.",
+        def_es:"Discusión y análisis de la evidencia en relación con la afirmación; puede identificar patrones, describir tendencias y/o explicar relaciones.",
+        ex_en:"Commentary explains what the data shows and why it matters.",
+        ex_es:"El comentario explica qué muestran los datos y por qué importa."
+      },
+      { key:"conclusion", category:"Argumentation",
+        term_en:"conclusion", term_es:"conclusión",
+        def_en:"Understanding resulting from analysis of evidence.",
+        def_es:"Comprensión o idea resultante del análisis de la evidencia.",
+        ex_en:"Conclusion: After reviewing studies, the policy has unintended effects.",
+        ex_es:"Conclusión: Tras revisar estudios, la política tiene efectos no previstos."
+      },
+      { key:"context", category:"Sources & Text",
+        term_en:"context", term_es:"contexto",
+        def_en:"The intent, audience, purpose, bias, situatedness, and/or background (larger environment) of a source or reference.",
+        def_es:"La intención, audiencia, propósito, sesgo, situación y/o trasfondo (entorno) de una fuente o referencia.",
+        ex_en:"Context: A speech during an election may aim to persuade voters.",
+        ex_es:"Contexto: Un discurso en elecciones busca persuadir a votantes."
+      },
+      { key:"counterargument", category:"Argumentation",
+        term_en:"counterargument", term_es:"contraargumento",
+        def_en:"An opposing perspective, idea, or theory supported by evidence.",
+        def_es:"Una perspectiva, idea o teoría opuesta respaldada por evidencia.",
+        ex_en:"Counterargument: Later start times could reduce after-school program time.",
+        ex_es:"Contraargumento: Entrar más tarde podría reducir actividades después de clases."
+      },
+      { key:"credibility", category:"Sources & Text",
+        term_en:"credibility", term_es:"credibilidad",
+        def_en:"The degree to which a source is believable and trustworthy.",
+        def_es:"El grado en que una fuente es creíble y confiable.",
+        ex_en:"Peer-reviewed research often has higher credibility than an anonymous post.",
+        ex_es:"Una investigación revisada por pares suele ser más creíble que un post anónimo."
+      },
+      { key:"evidence", category:"Sources & Text",
+        term_en:"evidence", term_es:"evidencia",
+        def_en:"Information (e.g., data, quotations, excerpts from texts) used as proof to support a claim or thesis.",
+        def_es:"Información (p. ej., datos, citas, fragmentos de textos) usada como prueba para apoyar una afirmación o tesis.",
+        ex_en:"Evidence: Statistics showing improved grades after schedule changes.",
+        ex_es:"Evidencia: Estadísticas que muestran mejores notas tras cambios de horario."
+      },
+      { key:"fallacy", category:"Integrity & Logic",
+        term_en:"fallacy", term_es:"falacia",
+        def_en:"Evidence or reasoning that is false or in error.",
+        def_es:"Evidencia o razonamiento falso o erróneo.",
+        ex_en:"Fallacy: “Everyone does it, so it must be correct.”",
+        ex_es:"Falacia: “Todos lo hacen, así que debe estar bien.”"
+      },
+      { key:"artificial_intelligence", category:"Technology",
+        term_en:"artificial intelligence", term_es:"inteligencia artificial",
+        def_en:"Tools that use predictive technology to produce new text, charts, images, audio, video, etc.",
+        def_es:"Herramientas que usan tecnología predictiva para producir texto, gráficos, imágenes, audio, video, etc.",
+        ex_en:"AI can generate summaries, images, or drafts—but must be used ethically.",
+        ex_es:"La IA puede generar resúmenes o borradores, pero debe usarse éticamente."
+      },
+      { key:"implication", category:"Inquiry & Research",
+        term_en:"implication", term_es:"implicación",
+        def_en:"A possible future effect or result.",
+        def_es:"Un posible efecto o resultado futuro.",
+        ex_en:"Implication: If a policy expands, it could affect equity.",
+        ex_es:"Implicación: Si una política se expande, podría afectar la equidad."
+      },
+      { key:"inquiry", category:"Inquiry & Research",
+        term_en:"inquiry", term_es:"indagación",
+        def_en:"A process for seeking truth, information, or knowledge through a study, research investigation, or artistic endeavor/work.",
+        def_es:"Proceso para buscar verdad, información o conocimiento mediante un estudio, investigación o labor artística.",
+        ex_en:"Inquiry starts with a question and uses evidence to explore answers.",
+        ex_es:"La indagación inicia con una pregunta y usa evidencia para explorar respuestas."
+      },
+      { key:"issue", category:"Inquiry & Research",
+        term_en:"issue", term_es:"tema / asunto",
+        def_en:"Important problem for debate or discussion.",
+        def_es:"Problema importante para debate o discusión.",
+        ex_en:"Issue: Should schools ban phones during class time?",
+        ex_es:"Tema: ¿Deberían prohibirse los celulares durante la clase?"
+      },
+      { key:"lens", category:"Inquiry & Research",
+        term_en:"lens", term_es:"lente",
+        def_en:"Filter through which an issue or topic is considered or examined.",
+        def_es:"Filtro a través del cual se considera o examina un tema o asunto.",
+        ex_en:"Lens: Analyze the issue through an ethical lens (rights/fairness).",
+        ex_es:"Lente: Analiza el tema desde un lente ético (derechos/justicia)."
+      },
+      { key:"limitation", category:"Inquiry & Research",
+        term_en:"limitation", term_es:"limitación",
+        def_en:"A boundary or point at which an argument or generalization is no longer valid.",
+        def_es:"Límite o punto en el que un argumento o generalización deja de ser válido.",
+        ex_en:"Limitation: The study only includes one city, so results may not generalize.",
+        ex_es:"Limitación: El estudio solo incluye una ciudad; quizá no se generaliza."
+      },
+      { key:"line_of_reasoning", category:"Argumentation",
+        term_en:"line of reasoning", term_es:"línea de razonamiento",
+        def_en:"Arrangement of claims and evidence that leads to a conclusion.",
+        def_es:"Organización de afirmaciones y evidencia que conduce a una conclusión.",
+        ex_en:"LOR connects claim → evidence → explanation → conclusion without gaps.",
+        ex_es:"La LOR conecta afirmación → evidencia → explicación → conclusión sin saltos."
+      },
+      { key:"perspective", category:"Inquiry & Research",
+        term_en:"perspective", term_es:"perspectiva",
+        def_en:"A point of view conveyed through an argument.",
+        def_es:"Un punto de vista transmitido mediante un argumento.",
+        ex_en:"Perspective: Students may view AI as helpful; teachers may worry about cheating.",
+        ex_es:"Perspectiva: Estudiantes ven IA como ayuda; docentes temen el plagio."
+      },
+      { key:"plagiarism", category:"Integrity & Logic",
+        term_en:"plagiarism", term_es:"plagio",
+        def_en:"Failure to acknowledge, attribute, and/or cite any ideas or evidence taken from another source.",
+        def_es:"No reconocer, atribuir y/o citar ideas o evidencia tomadas de otra fuente.",
+        ex_en:"Plagiarism includes copying, paraphrasing without citation, or using AI text as your own.",
+        ex_es:"El plagio incluye copiar, parafrasear sin citar o presentar texto de IA como propio."
+      },
+      { key:"point_of_view", category:"Inquiry & Research",
+        term_en:"point of view", term_es:"punto de vista",
+        def_en:"A position or standpoint on a topic or issue.",
+        def_es:"Una posición o postura sobre un tema o asunto.",
+        ex_en:"Point of view: From parents’ standpoint, safety may be the priority.",
+        ex_es:"Punto de vista: Para familias, la seguridad puede ser la prioridad."
+      },
+      { key:"refutation", category:"Argumentation",
+        term_en:"refutation", term_es:"refutación",
+        def_en:"Disproving an opposing perspective by providing counterclaims or counterevidence.",
+        def_es:"Desacreditar una perspectiva opuesta proporcionando contraafirmaciones o contraevidencia.",
+        ex_en:"Refutation: Provide evidence showing the counterargument is weaker or incomplete.",
+        ex_es:"Refutación: Aporta evidencia que muestra que el contraargumento es más débil o incompleto."
+      },
+      { key:"solution", category:"Inquiry & Research",
+        term_en:"solution", term_es:"solución",
+        def_en:"A means of answering a question or addressing a problem or issue.",
+        def_es:"Un medio para responder una pregunta o abordar un problema o asunto.",
+        ex_en:"Solution: A balanced policy with clear guidelines and accountability.",
+        ex_es:"Solución: Una política equilibrada con reglas claras y responsabilidad."
+      },
+      { key:"text", category:"Sources & Text",
+        term_en:"text", term_es:"texto",
+        def_en:"Something composed that conveys a perspective and can be examined.",
+        def_es:"Algo compuesto (artículos, estudios, discursos, obras artísticas, etc.) que transmite una perspectiva y puede analizarse.",
+        ex_en:"A research article is a text you can analyze for claims and evidence.",
+        ex_es:"Un artículo de investigación es un texto que puedes analizar por afirmaciones y evidencia."
+      },
+      { key:"thesis", category:"Argumentation",
+        term_en:"thesis", term_es:"tesis",
+        def_en:"A claim or position on an issue or topic put forward and supported by evidence.",
+        def_es:"Una afirmación o postura sobre un tema presentada y respaldada por evidencia.",
+        ex_en:"Thesis: “AI in schools should be allowed with transparency and citation requirements.”",
+        ex_es:"Tesis: “La IA en la escuela debe permitirse con transparencia y requisitos de citación.”"
+      },
+      { key:"tone", category:"Sources & Text",
+        term_en:"tone", term_es:"tono",
+        def_en:"The way in which an author expresses an attitude about the topic or subject through rhetorical choices.",
+        def_es:"La manera en que un autor expresa una actitud hacia su tema mediante elecciones retóricas.",
+        ex_en:"Tone: sarcastic, urgent, hopeful, formal, neutral…",
+        ex_es:"Tono: sarcástico, urgente, esperanzador, formal, neutral…"
+      }
+    ];
+
+    const categoryMeta = [
+      { key: "All", en: uiStrings.en.pill_all, es: uiStrings.es.pill_all },
+      { key: "Argumentation", en: "Argumentation", es: "Argumentación" },
+      { key: "Sources & Text", en: "Sources & Text", es: "Fuentes y Texto" },
+      { key: "Inquiry & Research", en: "Inquiry & Research", es: "Indagación" },
+      { key: "Integrity & Logic", en: "Integrity & Logic", es: "Integridad" },
+      { key: "Technology", en: "Technology", es: "Tecnología" }
+    ];
+
+    const zoneMap = {
+      "Argumentation": "zone-arg",
+      "Sources & Text": "zone-src",
+      "Inquiry & Research": "zone-research",
+      "Integrity & Logic": "zone-integrity",
+      "Technology": "zone-tech"
+    };
+
+    let activeCategory = "All";
+    let currentQuiz = [];
+    let currentDragItems = [];
+    let currentCard = 0;
+    let quizScore = 0;
+
+    // Crossword word sets by language (A–Z only, no accents, no spaces)
+    const crosswordWordsEn = ["ARGUMENT","AUTHOR","BIAS","CLAIM","CONTEXT","EVIDENCE","FALLACY","INQUIRY","ISSUE","LENS","THESIS","TONE"];
+    const crosswordWordsEs = ["ARGUMENTO","AUTOR","SESGO","AFIRMACION","CONTEXTO","EVIDENCIA","FALACIA","INDAGACION","TEMA","LENTE","TESIS","TONO"];
+
+    let cwState = null;
+    let lorState = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      window.changeMainTab = function(evt, tabId){
+        document.querySelectorAll(".main-tab-content").forEach(el => el.style.display = "none");
+        document.querySelectorAll(".main-tab-link").forEach(b => b.classList.remove("active"));
+        document.getElementById(tabId).style.display = "block";
+        evt.currentTarget.classList.add("active");
+
+        if(tabId === "tab-quiz"){
+          if(!document.getElementById("quiz-container").hasChildNodes()) generateQuiz();
+          if(!cwState) generateCrossword();
+          if(!lorState) generateLORPuzzle();
+        }
+        if(tabId === "tab-sorter" && !document.getElementById("drag-items-pool").hasChildNodes()){
+          generateDragDrop();
+        }
+      };
+
+      document.getElementById("lang-toggle").addEventListener("click", () => {
+        currentLanguage = (currentLanguage === "en") ? "es" : "en";
+        updateLanguage(true);
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+      });
+
+      document.getElementById("generate-quiz").addEventListener("click", generateQuiz);
+      document.getElementById("reset-quiz").addEventListener("click", resetQuizUI);
+
+      document.getElementById("generate-drag").addEventListener("click", generateDragDrop);
+      document.getElementById("reset-sorter").addEventListener("click", resetSorterUI);
+      document.getElementById("check-drag-btn").addEventListener("click", checkDragDrop);
+
+      document.getElementById("cw-new").addEventListener("click", generateCrossword);
+      document.getElementById("cw-check").addEventListener("click", checkCrossword);
+      document.getElementById("cw-reveal").addEventListener("click", revealCrossword);
+
+      document.getElementById("lor-new").addEventListener("click", generateLORPuzzle);
+      document.getElementById("lor-check").addEventListener("click", checkLORPuzzle);
+      document.getElementById("lor-hint").addEventListener("click", showLORHint);
+
+      document.getElementById("searchBox").addEventListener("input", () => renderGlossary());
+
+      document.getElementById("flashcard").addEventListener("click", (e) => {
+        if(e.target.classList.contains("tts-icon")){
+          e.stopPropagation();
+          const text = e.target.dataset.tts;
+          if(text) speak(text, currentLanguage === "en" ? "en-US" : "es-ES");
+        } else {
+          flipCard();
+        }
+      });
+
+      document.body.addEventListener("click", (e) => {
+        if(e.target.classList.contains("tts-icon") && !e.target.closest("#flashcard")){
+          const text = e.target.dataset.tts;
+          if(text) speak(text, currentLanguage === "en" ? "en-US" : "es-ES");
+        }
+      });
+
+      buildCategoryPills();
+      renderGlossary();
+      loadCard(0);
+      updateLanguage(false); // paint everything in Spanish on load
+    });
+
+    function updateLanguage(preserveDynamic){
+      document.documentElement.lang = currentLanguage;
+      const strings = uiStrings[currentLanguage];
+
+      // Translate all interface elements
+      document.querySelectorAll("[data-lang-key]").forEach(el => {
+        const key = el.dataset.langKey;
+        if(strings[key] !== undefined) el.innerHTML = strings[key];
+      });
+
+      // Button label indicates what language you'll switch TO
+      document.getElementById("lang-label").textContent = (currentLanguage === "en") ? "ES" : "EN";
+
+      document.getElementById("searchBox").placeholder = strings.search_placeholder;
+
+      buildCategoryPills();
+      renderGlossary();
+      renderQuizFromState();
+      updateSorterExplanationsIfVisible();
+      loadCard(currentCard);
+
+      // If crossword exists, keep it 100% in the selected language (no mixing):
+      if(cwState && cwState.lang !== currentLanguage){
+        generateCrossword();
+      } else {
+        renderCrosswordLegend();
+      }
+
+      renderLORTextAndTiles(preserveDynamic);
+    }
+
+    function termLabel(t){
+      return (currentLanguage === "en") ? t.term_en : t.term_es;
+    }
+
+    function buildCategoryPills(){
+      const pillRow = document.getElementById("pillRow");
+      pillRow.innerHTML = "";
+
+      categoryMeta.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (activeCategory === cat.key ? " active" : "");
+        btn.textContent = (currentLanguage === "en") ? cat.en : cat.es;
+        btn.addEventListener("click", () => {
+          activeCategory = cat.key;
+          buildCategoryPills();
+          renderGlossary();
+        });
+        pillRow.appendChild(btn);
+      });
+    }
+
+    function categoryLabel(catKey){
+      const found = categoryMeta.find(c => c.key === catKey);
+      if(!found) return catKey;
+      return currentLanguage === "en" ? found.en : found.es;
+    }
+
+    function renderGlossary(){
+      const cardsEl = document.getElementById("glossaryCards");
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+
+      const defKey = (currentLanguage === "en") ? "def_en" : "def_es";
+      const exKey  = (currentLanguage === "en") ? "ex_en"  : "ex_es";
+
+      const visible = termBank
+        .filter(t => activeCategory === "All" ? true : t.category === activeCategory)
+        .filter(t => {
+          if(!q) return true;
+          return termLabel(t).toLowerCase().includes(q) || t[defKey].toLowerCase().includes(q) || t[exKey].toLowerCase().includes(q);
+        })
+        .sort((a,b) => termLabel(a).localeCompare(termLabel(b)));
+
+      cardsEl.innerHTML = "";
+      visible.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const defText = t[defKey];
+        const safeDef = defText.replace(/"/g,'&quot;');
+        const label = termLabel(t);
+
+        card.innerHTML = `
+          <div class="term">
+            <div class="label">${label}</div>
+            <div class="tag">${categoryLabel(t.category)}</div>
+          </div>
+          <p class="def"><span class="accent">${uiStrings[currentLanguage].label_definition}:</span> ${defText}
+            <span class="tts-icon" title="${uiStrings[currentLanguage].tts_title}" aria-label="${uiStrings[currentLanguage].tts_title}" data-tts="${safeDef}">🔊</span>
+          </p>
+          <div class="example">
+            <span class="accent">${uiStrings[currentLanguage].label_example}:</span> ${t[exKey]}
+          </div>
+        `;
+        cardsEl.appendChild(card);
+      });
+    }
+
+    function resetQuizUI(){
+      quizScore = 0;
+      updateQuizScore();
+      document.querySelectorAll(".quiz-question").forEach(q => {
+        const feedback = q.querySelector(".feedback");
+        if(feedback){ feedback.textContent = ""; feedback.className = "feedback"; }
+        const expl = q.querySelector(".explanation-text");
+        if(expl) expl.style.display = "none";
+        q.querySelectorAll("button").forEach(b => b.disabled = false);
+      });
+      currentQuiz = currentQuiz.map(x => ({...x, answered:false}));
+    }
+
+    function updateQuizScore(){
+      document.getElementById("quizScorePill").textContent = `${quizScore}/5`;
+    }
+
+    function generateQuiz(){
+      quizScore = 0;
+      updateQuizScore();
+      currentQuiz = [];
+      const indices = shuffleArray([...Array(termBank.length).keys()]);
+      const pick = indices.slice(0, 5);
+
+      pick.forEach(termIdx => {
+        const distractors = shuffleArray(indices.filter(i => i !== termIdx)).slice(0, 3);
+        const optionIdxs = shuffleArray([termIdx, ...distractors]);
+        const correctPos = optionIdxs.indexOf(termIdx);
+
+        currentQuiz.push({
+          termIndex: termIdx,
+          options: optionIdxs,
+          correct: correctPos,
+          answered: false
+        });
+      });
+
+      renderQuizFromState();
+    }
+
+    function renderQuizFromState(){
+      const container = document.getElementById("quiz-container");
+      if(!container) return;
+      container.innerHTML = "";
+
+      if(!currentQuiz || !currentQuiz.length) return;
+
+      const defKey = (currentLanguage === "en") ? "def_en" : "def_es";
+      const labelExplain = uiStrings[currentLanguage].label_explanation;
+
+      currentQuiz.forEach((q, idx) => {
+        const target = termBank[q.termIndex];
+        const qId = `q_${idx}`;
+        const prompt = target[defKey];
+        const safePrompt = prompt.replace(/"/g,'&quot;');
+
+        const ttsHtml = `<span class="tts-icon" title="${uiStrings[currentLanguage].tts_title}" aria-label="${uiStrings[currentLanguage].tts_title}" data-tts="${safePrompt}">🔊</span>`;
+
+        const optionsHtml = q.options.map((optIdx, i) => {
+          const termText = termLabel(termBank[optIdx]);
+          return `<button onclick="checkQuizAnswer('${qId}', ${i})">${termText}</button>`;
+        }).join("");
+
+        const answerText = termLabel(target);
+
+        const explanation = (currentLanguage === "en")
+          ? `<strong>${labelExplain}:</strong> Correct term: <span class="accent">${answerText}</span>.`
+          : `<strong>${labelExplain}:</strong> Término correcto: <span class="accent">${answerText}</span>.`;
+
+        container.innerHTML += `
+          <div class="quiz-question" data-qid="${qId}">
+            <p>${idx + 1}. ${prompt} ${ttsHtml}</p>
+            ${optionsHtml}
+            <span id="feedback-${qId}" class="feedback"></span>
+            <div id="explanation-${qId}" class="explanation-text" style="display:none;">${explanation}</div>
+          </div>
+        `;
+      });
+
+      updateQuizScore();
+    }
+
+    window.checkQuizAnswer = function(qId, chosenIndex){
+      const qIndex = Number(qId.split("_")[1]);
+      const q = currentQuiz[qIndex];
+      if(!q) return;
+
+      const wrapper = document.querySelector(`.quiz-question[data-qid="${qId}"]`);
+      const feedbackEl = document.getElementById("feedback-" + qId);
+      const explanationEl = document.getElementById("explanation-" + qId);
+      explanationEl.style.display = "block";
+
+      const correct = (chosenIndex === q.correct);
+      if(correct){
+        feedbackEl.textContent = uiStrings[currentLanguage].feedback_correct;
+        feedbackEl.className = "feedback correct";
+        if(!q.answered){
+          quizScore += 1;
+          updateQuizScore();
+          q.answered = true;
+        }
+        wrapper.querySelectorAll("button").forEach(b => b.disabled = true);
+      } else {
+        feedbackEl.textContent = uiStrings[currentLanguage].feedback_incorrect;
+        feedbackEl.className = "feedback incorrect";
+      }
+    };
+
+    function resetSorterUI(){
+      const pool = document.getElementById("drag-items-pool");
+      Object.values(zoneMap).forEach(zid => {
+        const zone = document.getElementById(zid);
+        zone.querySelectorAll(".draggable").forEach(d => {
+          d.querySelectorAll(".drag-explanation").forEach(e => e.remove());
+          d.style.backgroundColor = "";
+          pool.appendChild(d);
+        });
+      });
+      pool.querySelectorAll(".draggable").forEach(d => {
+        d.querySelectorAll(".drag-explanation").forEach(e => e.remove());
+        d.style.backgroundColor = "";
+      });
+      const feedback = document.getElementById("drag-feedback");
+      feedback.textContent = "";
+      feedback.className = "";
+    }
+
+    function generateDragDrop(){
+      const pool = document.getElementById("drag-items-pool");
+      pool.innerHTML = "";
+      document.getElementById("drag-feedback").innerHTML = "";
+      document.getElementById("drag-feedback").className = "";
+
+      Object.values(zoneMap).forEach(zid => {
+        const zone = document.getElementById(zid);
+        zone.querySelectorAll(".draggable").forEach(d => d.remove());
+      });
+
+      const indices = shuffleArray([...Array(termBank.length).keys()]);
+      currentDragItems = indices.slice(0, 10).map(idx => ({ idx }));
+
+      currentDragItems.forEach(({idx}) => {
+        const t = termBank[idx];
+        const explanationEn = `Category: ${t.category}`;
+        const explanationEs = `Categoría: ${categoryLabel(t.category)}`;
+
+        const el = document.createElement("div");
+        el.className = "draggable";
+        el.setAttribute("draggable","true");
+        el.id = `drag-${idx}`;
+        el.dataset.category = t.category;
+        el.dataset.explanationEn = explanationEn;
+        el.dataset.explanationEs = explanationEs;
+        el.innerHTML = `<span>${termLabel(t)}</span><span class="tts-icon" title="${uiStrings[currentLanguage].tts_title}" aria-label="${uiStrings[currentLanguage].tts_title}" data-tts="${termLabel(t)}">🔊</span>`;
+        pool.appendChild(el);
+      });
+
+      addDragDropListeners();
+    }
+
+    let touchDraggingItem = null;
+    function touchStart(e){
+      touchDraggingItem = e.target.closest(".draggable");
+      if(!touchDraggingItem) return;
+      setTimeout(() => { if(touchDraggingItem) touchDraggingItem.classList.add("dragging"); }, 100);
+    }
+    function touchMove(e){
+      if(!touchDraggingItem || !touchDraggingItem.classList.contains("dragging")) return;
+      e.preventDefault();
+      const touch = e.touches[0];
+
+      touchDraggingItem.style.position = "absolute";
+      touchDraggingItem.style.zIndex = "1000";
+      touchDraggingItem.style.left = (touch.pageX - touchDraggingItem.offsetWidth / 2) + "px";
+      touchDraggingItem.style.top  = (touch.pageY - touchDraggingItem.offsetHeight / 2) + "px";
+
+      touchDraggingItem.style.display = "none";
+      const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+      touchDraggingItem.style.display = "";
+
+      document.querySelectorAll(".dropzone").forEach(z => z.classList.remove("drag-over"));
+      const zone = elUnder ? elUnder.closest(".dropzone") : null;
+      if(zone) zone.classList.add("drag-over");
+    }
+    function touchEnd(e){
+      if(!touchDraggingItem || !touchDraggingItem.classList.contains("dragging")){
+        touchDraggingItem = null;
+        return;
+      }
+      e.preventDefault();
+
+      touchDraggingItem.style.position = "";
+      touchDraggingItem.style.zIndex = "";
+      touchDraggingItem.style.left = "";
+      touchDraggingItem.style.top = "";
+
+      const touch = e.changedTouches[0];
+      touchDraggingItem.style.display = "none";
+      const elUnder = document.elementFromPoint(touch.clientX, touch.clientY);
+      touchDraggingItem.style.display = "";
+
+      const zone = elUnder ? elUnder.closest(".dropzone") : null;
+      if(zone) zone.appendChild(touchDraggingItem);
+
+      touchDraggingItem.classList.remove("dragging");
+      touchDraggingItem = null;
+      document.querySelectorAll(".dropzone").forEach(z => z.classList.remove("drag-over"));
+    }
+
+    function addDragDropListeners(){
+      const draggables = document.querySelectorAll(".draggable");
+      const dropzones = document.querySelectorAll(".dropzone");
+
+      draggables.forEach(d => {
+        d.addEventListener("dragstart", (e) => e.target.classList.add("dragging"));
+        d.addEventListener("dragend", (e) => e.target.classList.remove("dragging"));
+        d.addEventListener("touchstart", touchStart, { passive:false });
+      });
+
+      document.addEventListener("touchmove", touchMove, { passive:false });
+      document.addEventListener("touchend", touchEnd);
+
+      dropzones.forEach(zone => {
+        zone.addEventListener("dragover", e => { e.preventDefault(); zone.classList.add("drag-over"); });
+        zone.addEventListener("dragleave", () => zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", e => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const dragging = document.querySelector(".draggable.dragging");
+          if(dragging) zone.appendChild(dragging);
+        });
+      });
+    }
+
+    function checkDragDrop(){
+      const pool = document.getElementById("drag-items-pool");
+      const feedback = document.getElementById("drag-feedback");
+
+      document.querySelectorAll(".drag-explanation").forEach(e => e.remove());
+
+      let correct = 0;
+      let total = currentDragItems.length;
+
+      function colorItem(item, ok){
+        item.style.backgroundColor = ok ? "var(--ok-bg)" : "var(--bad-bg)";
+      }
+
+      function checkZone(zoneId, expectedCategory){
+        const zone = document.getElementById(zoneId);
+        zone.querySelectorAll(".draggable").forEach(item => {
+          const expKey = (currentLanguage === "en") ? "explanationEn" : "explanationEs";
+          const expl = document.createElement("div");
+          expl.className = "drag-explanation";
+          expl.textContent = `(${item.dataset[expKey]})`;
+          item.appendChild(expl);
+
+          const ok = (item.dataset.category === expectedCategory);
+          colorItem(item, ok);
+          if(ok) correct++;
+        });
+      }
+
+      checkZone("zone-arg", "Argumentation");
+      checkZone("zone-src", "Sources & Text");
+      checkZone("zone-research", "Inquiry & Research");
+      checkZone("zone-integrity", "Integrity & Logic");
+      checkZone("zone-tech", "Technology");
+
+      pool.querySelectorAll(".draggable").forEach(item => {
+        colorItem(item, false);
+        const expKey = (currentLanguage === "en") ? "explanationEn" : "explanationEs";
+        const expl = document.createElement("div");
+        expl.className = "drag-explanation";
+        expl.textContent = `(${item.dataset[expKey]})`;
+        item.appendChild(expl);
+      });
+
+      if(correct === total){
+        feedback.textContent = uiStrings[currentLanguage].feedback_sorter_perfect;
+        feedback.className = "correct";
+      } else {
+        feedback.textContent = uiStrings[currentLanguage].feedback_sorter_errors
+          .replace("{correct}", correct)
+          .replace("{total}", total);
+        feedback.className = "incorrect";
+      }
+    }
+
+    function updateSorterExplanationsIfVisible(){
+      document.querySelectorAll(".draggable").forEach(item => {
+        const tts = item.querySelector(".tts-icon");
+        if(tts){
+          tts.title = uiStrings[currentLanguage].tts_title;
+          tts.setAttribute("aria-label", uiStrings[currentLanguage].tts_title);
+          tts.dataset.tts = item.querySelector("span")?.textContent || tts.dataset.tts || "";
+        }
+        const expl = item.querySelector(".drag-explanation");
+        if(!expl) return;
+        const expKey = (currentLanguage === "en") ? "explanationEn" : "explanationEs";
+        expl.textContent = `(${item.dataset[expKey]})`;
+      });
+    }
+
+    window.loadCard = function(index){
+      const front = document.getElementById("card-front");
+      const back  = document.getElementById("card-back");
+      const card  = document.getElementById("flashcard");
+
+      const t = termBank[index];
+      if(!t) return;
+
+      const defKey = (currentLanguage === "en") ? "def_en" : "def_es";
+      const exKey  = (currentLanguage === "en") ? "ex_en"  : "ex_es";
+
+      const label = termLabel(t);
+
+      front.innerHTML = `<div style="font-weight:1000; font-size:1.6em;">${label}</div><div style="margin-top:10px; color:var(--muted); font-size:.95em;">${categoryLabel(t.category)}</div>`;
+
+      const speakText = `${label}. ${t[defKey]}`;
+      const safeSpeak = speakText.replace(/"/g,'&quot;');
+      const ttsHtml = `&nbsp;<span class="tts-icon" title="${uiStrings[currentLanguage].tts_title}" aria-label="${uiStrings[currentLanguage].tts_title}" data-tts="${safeSpeak}">🔊</span>`;
+
+      back.innerHTML = `
+        <div><span class="accent">${uiStrings[currentLanguage].label_definition}:</span> ${t[defKey]}${ttsHtml}</div>
+        <p><span class="accent">${uiStrings[currentLanguage].label_example}:</span> ${t[exKey]}</p>
+      `;
+
+      card.classList.remove("is-flipped");
+    };
+
+    window.flipCard = function(){ document.getElementById("flashcard").classList.toggle("is-flipped"); };
+    window.nextCard = function(){ currentCard = (currentCard + 1) % termBank.length; loadCard(currentCard); };
+    window.prevCard = function(){ currentCard = (currentCard - 1 + termBank.length) % termBank.length; loadCard(currentCard); };
+
+    function generateCrossword(){
+      const size = 15;
+      const words = shuffleArray([...(currentLanguage === "en" ? crosswordWordsEn : crosswordWordsEs)]).slice(0, 10);
+      let best = null;
+
+      for(let attempt=0; attempt<90; attempt++){
+        const grid = Array.from({length:size}, () => Array.from({length:size}, () => ({ch:"", black:true})));
+        const placed = [];
+        const wlist = shuffleArray([...words]);
+
+        const first = wlist[0];
+        const row = Math.floor(size/2);
+        const colStart = Math.floor((size - first.length)/2);
+        if(colStart < 0) continue;
+        if(placeWord(grid, first, row, colStart, "across")){
+          placed.push({word:first, row, col:colStart, dir:"across"});
+        }
+
+        for(let wi=1; wi<wlist.length; wi++){
+          const w = wlist[wi];
+          let ok = false;
+
+          const letters = w.split("");
+          for(let li=0; li<letters.length && !ok; li++){
+            const letter = letters[li];
+            for(const p of placed){
+              const cells = wordCells(p.word, p.row, p.col, p.dir);
+              for(let ci=0; ci<cells.length && !ok; ci++){
+                const cell = cells[ci];
+                const existing = grid[cell.r][cell.c].ch;
+                if(existing !== letter) continue;
+
+                const dir = (p.dir === "across") ? "down" : "across";
+                const startR = (dir === "down") ? (cell.r - li) : cell.r;
+                const startC = (dir === "across") ? (cell.c - li) : cell.c;
+
+                if(placeWord(grid, w, startR, startC, dir)){
+                  placed.push({word:w, row:startR, col:startC, dir});
+                  ok = true;
+                }
+              }
+            }
+          }
+
+          if(!ok){
+            for(let tries=0; tries<30 && !ok; tries++){
+              const dir = Math.random() < 0.5 ? "across" : "down";
+              const r = Math.floor(Math.random()*size);
+              const c = Math.floor(Math.random()*size);
+              if(placeWord(grid, w, r, c, dir)){
+                placed.push({word:w, row:r, col:c, dir});
+                ok = true;
+              }
+            }
+          }
+        }
+
+        const score = placed.length;
+        if(!best || score > best.score){
+          best = {grid, placed, score};
+          if(score >= 9) break;
+        }
+      }
+
+      if(!best) return;
+      const {grid, placed} = best;
+
+      placed.forEach(p => {
+        wordCells(p.word, p.row, p.col, p.dir).forEach(({r,c,idx}) => {
+          if(r<0 || c<0 || r>=size || c>=size) return;
+          grid[r][c].black = false;
+          grid[r][c].ch = p.word[idx];
+        });
+      });
+
+      const numbers = Array.from({length:size}, () => Array(size).fill(0));
+      let num = 1;
+      const across = [];
+      const down = [];
+
+      function isStart(r,c,dir){
+        if(grid[r][c].black) return false;
+        if(dir === "across"){
+          const leftBlack = (c === 0) || grid[r][c-1].black;
+          const hasRight = (c+1<size) && !grid[r][c+1].black;
+          return leftBlack && hasRight;
+        } else {
+          const upBlack = (r === 0) || grid[r-1][c].black;
+          const hasDown = (r+1<size) && !grid[r+1][c].black;
+          return upBlack && hasDown;
+        }
+      }
+
+      for(let r=0; r<size; r++){
+        for(let c=0; c<size; c++){
+          if(isStart(r,c,"across") || isStart(r,c,"down")) numbers[r][c] = num++;
+        }
+      }
+
+      for(let r=0; r<size; r++){
+        for(let c=0; c<size; c++){
+          if(numbers[r][c] === 0) continue;
+
+          if(isStart(r,c,"across")){
+            let w = "";
+            let cc = c;
+            while(cc<size && !grid[r][cc].black){ w += grid[r][cc].ch; cc++; }
+            if(w.length>=2) across.push({num:numbers[r][c], answer:w});
+          }
+          if(isStart(r,c,"down")){
+            let w = "";
+            let rr = r;
+            while(rr<size && !grid[rr][c].black){ w += grid[rr][c].ch; rr++; }
+            if(w.length>=2) down.push({num:numbers[r][c], answer:w});
+          }
+        }
+      }
+
+      cwState = {
+        lang: currentLanguage,
+        size,
+        grid,
+        numbers,
+        across,
+        down,
+        solution: grid.map(row => row.map(cell => cell.black ? "" : cell.ch))
+      };
+
+      renderCrosswordGrid();
+      renderCrosswordLegend();
+      document.getElementById("cwStatus").textContent = "";
+    }
+
+    function placeWord(grid, word, row, col, dir){
+      const size = grid.length;
+      if(dir === "across"){
+        if(row < 0 || row >= size) return false;
+        if(col < 0 || col + word.length > size) return false;
+        for(let i=0; i<word.length; i++){
+          const cell = grid[row][col+i];
+          const ch = cell.ch;
+          if(ch && ch !== word[i]) return false;
+          const above = (row-1>=0) ? grid[row-1][col+i] : null;
+          const below = (row+1<size) ? grid[row+1][col+i] : null;
+          if(!ch){
+            if(above && above.ch) return false;
+            if(below && below.ch) return false;
+          }
+        }
+        const left = (col-1>=0) ? grid[row][col-1] : null;
+        const right = (col+word.length<size) ? grid[row][col+word.length] : null;
+        if(left && left.ch) return false;
+        if(right && right.ch) return false;
+        for(let i=0; i<word.length; i++){ grid[row][col+i].ch = word[i]; }
+        return true;
+      } else {
+        if(col < 0 || col >= size) return false;
+        if(row < 0 || row + word.length > size) return false;
+        for(let i=0; i<word.length; i++){
+          const cell = grid[row+i][col];
+          const ch = cell.ch;
+          if(ch && ch !== word[i]) return false;
+          const left = (col-1>=0) ? grid[row+i][col-1] : null;
+          const right = (col+1<size) ? grid[row+i][col+1] : null;
+          if(!ch){
+            if(left && left.ch) return false;
+            if(right && right.ch) return false;
+          }
+        }
+        const up = (row-1>=0) ? grid[row-1][col] : null;
+        const down = (row+word.length<size) ? grid[row+word.length][col] : null;
+        if(up && up.ch) return false;
+        if(down && down.ch) return false;
+        for(let i=0; i<word.length; i++){ grid[row+i][col].ch = word[i]; }
+        return true;
+      }
+    }
+
+    function wordCells(word, row, col, dir){
+      const cells = [];
+      for(let i=0; i<word.length; i++){
+        const r = (dir === "down") ? row+i : row;
+        const c = (dir === "across") ? col+i : col;
+        cells.push({r,c,idx:i});
+      }
+      return cells;
+    }
+
+    function renderCrosswordGrid(){
+      const gridEl = document.getElementById("crosswordGrid");
+      if(!cwState) return;
+      const size = cwState.size;
+      gridEl.style.gridTemplateColumns = `repeat(${size}, 32px)`;
+      gridEl.innerHTML = "";
+
+      for(let r=0; r<size; r++){
+        for(let c=0; c<size; c++){
+          const cell = cwState.grid[r][c];
+          const num = cwState.numbers[r][c];
+
+          const wrapper = document.createElement("div");
+          wrapper.className = "cw-cell" + (cell.black ? " black" : "");
+          if(!cell.black){
+            const input = document.createElement("input");
+            input.maxLength = 1;
+            input.autocomplete = "off";
+            input.spellcheck = false;
+            input.inputMode = "text";
+            input.dataset.r = r;
+            input.dataset.c = c;
+
+            input.addEventListener("input", (e) => {
+              e.target.value = (e.target.value || "").toUpperCase().replace(/[^A-Z]/g,"");
+              if(e.target.value){
+                const next = findNextCell(r,c);
+                if(next) next.focus();
+              }
+            });
+
+            input.addEventListener("keydown", (e) => {
+              const key = e.key;
+              if(key === "Backspace" && !e.target.value){
+                const prev = findPrevCell(r,c);
+                if(prev) prev.focus();
+              }
+              if(key === "ArrowRight") moveFocus(r,c, 0, 1);
+              if(key === "ArrowLeft")  moveFocus(r,c, 0,-1);
+              if(key === "ArrowDown")  moveFocus(r,c, 1, 0);
+              if(key === "ArrowUp")    moveFocus(r,c,-1, 0);
+            });
+
+            wrapper.appendChild(input);
+
+            if(num){
+              const badge = document.createElement("div");
+              badge.className = "cw-num";
+              badge.textContent = num;
+              wrapper.appendChild(badge);
+            }
+          }
+          gridEl.appendChild(wrapper);
+        }
+      }
+    }
+
+    function moveFocus(r,c, dr, dc){
+      if(!cwState) return;
+      const size = cwState.size;
+      let rr = r + dr;
+      let cc = c + dc;
+      while(rr>=0 && rr<size && cc>=0 && cc<size){
+        if(!cwState.grid[rr][cc].black){
+          const el = document.querySelector(`.cw-cell input[data-r="${rr}"][data-c="${cc}"]`);
+          if(el){ el.focus(); return; }
+        }
+        rr += dr; cc += dc;
+      }
+    }
+
+    function findNextCell(r,c){
+      if(!cwState) return null;
+      const size = cwState.size;
+      for(let rr=r; rr<size; rr++){
+        for(let cc=(rr===r?c+1:0); cc<size; cc++){
+          if(!cwState.grid[rr][cc].black){
+            return document.querySelector(`.cw-cell input[data-r="${rr}"][data-c="${cc}"]`);
+          }
+        }
+      }
+      for(let rr=0; rr<=r; rr++){
+        for(let cc=0; cc<=(rr===r?c: size-1); cc++){
+          if(!cwState.grid[rr][cc].black){
+            return document.querySelector(`.cw-cell input[data-r="${rr}"][data-c="${cc}"]`);
+          }
+        }
+      }
+      return null;
+    }
+
+    function findPrevCell(r,c){
+      if(!cwState) return null;
+      const size = cwState.size;
+      for(let rr=r; rr>=0; rr--){
+        for(let cc=(rr===r?c-1:size-1); cc>=0; cc--){
+          if(!cwState.grid[rr][cc].black){
+            return document.querySelector(`.cw-cell input[data-r="${rr}"][data-c="${cc}"]`);
+          }
+        }
+      }
+      return null;
+    }
+
+    function renderCrosswordLegend(){
+      const acrossEl = document.getElementById("cwAcross");
+      const downEl = document.getElementById("cwDown");
+      if(!cwState) return;
+
+      // Clues come from termBank definitions, matched by language word set
+      const clueMap = {};
+      const wordList = (cwState.lang === "en") ? crosswordWordsEn : crosswordWordsEs;
+
+      wordList.forEach(w => {
+        // Match by current language label normalized (A–Z only)
+        const entry = termBank.find(t => normalizeAZ(termLabel(t)) === w);
+        clueMap[w] = entry ? (cwState.lang === "en" ? entry.def_en : entry.def_es)
+                           : (cwState.lang === "en" ? "Key term from the course." : "Término clave del curso.");
+      });
+
+      acrossEl.innerHTML = "";
+      cwState.across.sort((a,b)=>a.num-b.num).forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${item.num}</strong>. ${clueMap[item.answer] || ""}`;
+        acrossEl.appendChild(li);
+      });
+
+      downEl.innerHTML = "";
+      cwState.down.sort((a,b)=>a.num-b.num).forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${item.num}</strong>. ${clueMap[item.answer] || ""}`;
+        downEl.appendChild(li);
+      });
+    }
+
+    function checkCrossword(){
+      if(!cwState) return;
+      const inputs = document.querySelectorAll("#crosswordGrid input");
+      let allCorrect = true;
+      let filled = 0;
+      let needed = 0;
+
+      inputs.forEach(inp => {
+        const r = Number(inp.dataset.r);
+        const c = Number(inp.dataset.c);
+        const correct = cwState.solution[r][c];
+        needed++;
+        const val = (inp.value || "").toUpperCase();
+        if(val) filled++;
+        if(val !== correct){
+          allCorrect = false;
+          inp.style.backgroundColor = "var(--bad-bg)";
+        } else {
+          inp.style.backgroundColor = "var(--ok-bg)";
+        }
+      });
+
+      const status = document.getElementById("cwStatus");
+      if(filled < Math.max(needed*0.55, 10)){
+        status.textContent = (cwState.lang === "en") ? "Keep going — fill more letters first." : "Sigue — llena más letras primero.";
+        status.className = "lor-result";
+        return;
+      }
+
+      status.textContent = allCorrect ? uiStrings[cwState.lang].cross_ok : uiStrings[cwState.lang].cross_notyet;
+      status.className = allCorrect ? "lor-result correct" : "lor-result incorrect";
+    }
+
+    function revealCrossword(){
+      if(!cwState) return;
+      const inputs = document.querySelectorAll("#crosswordGrid input");
+      inputs.forEach(inp => {
+        const r = Number(inp.dataset.r);
+        const c = Number(inp.dataset.c);
+        inp.value = cwState.solution[r][c];
+        inp.style.backgroundColor = "var(--warn-bg)";
+      });
+      const status = document.getElementById("cwStatus");
+      status.textContent = (cwState.lang === "en") ? "Revealed. Now try a new crossword!" : "Revelado. ¡Ahora prueba un nuevo crucigrama!";
+      status.className = "lor-result";
+    }
+
+    function normalizeAZ(str){
+      return (str || "")
+        .toUpperCase()
+        .replace(/[ÁÀÄÂ]/g,"A")
+        .replace(/[ÉÈËÊ]/g,"E")
+        .replace(/[ÍÌÏÎ]/g,"I")
+        .replace(/[ÓÒÖÔ]/g,"O")
+        .replace(/[ÚÙÜÛ]/g,"U")
+        .replace(/Ñ/g,"N")
+        .replace(/[^A-Z]/g,"");
+    }
+
+    const lorPuzzles = [
+      {
+        id:"p1",
+        prompt_en:"Issue: Should schools limit phone use during class time? Build a strong line of reasoning.",
+        prompt_es:"Tema: ¿Deberían las escuelas limitar el uso del celular durante la clase? Construye una línea de razonamiento fuerte.",
+        hint_en:"Put the thesis first. Evidence must support a specific claim.",
+        hint_es:"Pon la tesis primero. La evidencia debe apoyar una afirmación específica.",
+        tiles:[
+          {id:"thesis", en:"THESIS", es:"TESIS"},
+          {id:"reason1", en:"REASON (Claim)", es:"RAZÓN (Afirmación)"},
+          {id:"evidence1", en:"EVIDENCE", es:"EVIDENCIA"},
+          {id:"commentary1", en:"COMMENTARY (Explain the link)", es:"COMENTARIO (Explica el vínculo)"},
+          {id:"counter", en:"COUNTERARGUMENT", es:"CONTRAARGUMENTO"},
+          {id:"refute", en:"REFUTATION", es:"REFUTACIÓN"},
+          {id:"conclusion", en:"CONCLUSION / IMPLICATION", es:"CONCLUSIÓN / IMPLICACIÓN"}
+        ],
+        correctOrder:["thesis","reason1","evidence1","commentary1","counter","refute","conclusion"]
+      },
+      {
+        id:"p2",
+        prompt_en:"Text analysis: You read an author’s speech. Build a reasoning chain from context to conclusion.",
+        prompt_es:"Análisis de texto: Leíste un discurso de un autor. Construye la cadena desde contexto hasta conclusión.",
+        hint_en:"Context comes before claim; tone supports perspective but is not evidence by itself.",
+        hint_es:"El contexto va antes de la afirmación; el tono apoya la perspectiva, pero no es evidencia por sí solo.",
+        tiles:[
+          {id:"context", en:"CONTEXT (purpose/audience)", es:"CONTEXTO (propósito/audiencia)"},
+          {id:"tone", en:"TONE", es:"TONO"},
+          {id:"persp", en:"PERSPECTIVE", es:"PERSPECTIVA"},
+          {id:"claim", en:"CLAIM", es:"AFIRMACIÓN"},
+          {id:"evidence", en:"EVIDENCE (quote/excerpt)", es:"EVIDENCIA (cita/fragmento)"},
+          {id:"commentary", en:"COMMENTARY", es:"COMENTARIO"},
+          {id:"conclusion", en:"CONCLUSION", es:"CONCLUSIÓN"}
+        ],
+        correctOrder:["context","tone","persp","claim","evidence","commentary","conclusion"]
+      },
+      {
+        id:"p3",
+        prompt_en:"Research: Identify a limitation and implication after evaluating credibility.",
+        prompt_es:"Investigación: Identifica una limitación y una implicación después de evaluar la credibilidad.",
+        hint_en:"Credibility check happens before you generalize; limitation appears before implication.",
+        hint_es:"Evalúa credibilidad antes de generalizar; la limitación va antes de la implicación.",
+        tiles:[
+          {id:"inquiry", en:"INQUIRY QUESTION", es:"PREGUNTA DE INDAGACIÓN"},
+          {id:"source", en:"SOURCE (author/text)", es:"FUENTE (autor/texto)"},
+          {id:"cred", en:"CREDIBILITY", es:"CREDIBILIDAD"},
+          {id:"evidence", en:"EVIDENCE", es:"EVIDENCIA"},
+          {id:"commentary", en:"COMMENTARY", es:"COMENTARIO"},
+          {id:"lim", en:"LIMITATION", es:"LIMITACIÓN"},
+          {id:"impl", en:"IMPLICATION", es:"IMPLICACIÓN"}
+        ],
+        correctOrder:["inquiry","source","cred","evidence","commentary","lim","impl"]
+      }
+    ];
+
+    function generateLORPuzzle(){
+      const idx = Math.floor(Math.random()*lorPuzzles.length);
+      const puzzle = lorPuzzles[idx];
+
+      lorState = {
+        puzzleIndex: idx,
+        orderIds: shuffleArray(puzzle.tiles.map(t => t.id)),
+        hintShown: false
+      };
+
+      document.getElementById("lorBuild").innerHTML = "";
+      renderLORTextAndTiles(false);
+      document.getElementById("lorResult").textContent = "";
+      document.getElementById("lorResult").className = "lor-result";
+      document.getElementById("lorHintText").textContent = "";
+    }
+
+    function renderLORTextAndTiles(preserveDynamic){
+      if(!lorState) return;
+      const puzzle = lorPuzzles[lorState.puzzleIndex];
+      document.getElementById("lorPrompt").textContent = (currentLanguage === "en") ? puzzle.prompt_en : puzzle.prompt_es;
+
+      if(lorState.hintShown){
+        document.getElementById("lorHintText").textContent =
+          `${uiStrings[currentLanguage].lor_hint_prefix} ${(currentLanguage === "en") ? puzzle.hint_en : puzzle.hint_es}`;
+      } else {
+        document.getElementById("lorHintText").textContent = "";
+      }
+
+      const pool = document.getElementById("lorPool");
+      const build = document.getElementById("lorBuild");
+
+      const poolIds = [];
+      const buildIds = [];
+      if(preserveDynamic){
+        pool.querySelectorAll(".lor-tile").forEach(el => poolIds.push(el.dataset.id));
+        build.querySelectorAll(".lor-tile").forEach(el => buildIds.push(el.dataset.id));
+      } else {
+        poolIds.push(...lorState.orderIds);
+      }
+
+      function makeTile(id){
+        const tileDef = puzzle.tiles.find(t => t.id === id);
+        const label = currentLanguage === "en" ? tileDef.en : tileDef.es;
+        const el = document.createElement("div");
+        el.className = "lor-tile";
+        el.setAttribute("draggable","true");
+        el.dataset.id = id;
+        el.innerHTML = `<span>${label}</span><small>↕</small>`;
+        el.addEventListener("dragstart", () => el.classList.add("dragging"));
+        el.addEventListener("dragend", () => el.classList.remove("dragging"));
+        return el;
+      }
+
+      if(preserveDynamic){
+        const fragPool = document.createDocumentFragment();
+        poolIds.forEach(id => fragPool.appendChild(makeTile(id)));
+        pool.innerHTML = "";
+        pool.appendChild(fragPool);
+
+        const fragBuild = document.createDocumentFragment();
+        buildIds.forEach(id => fragBuild.appendChild(makeTile(id)));
+        build.innerHTML = "";
+        build.appendChild(fragBuild);
+      } else {
+        pool.innerHTML = "";
+        poolIds.forEach(id => pool.appendChild(makeTile(id)));
+      }
+
+      addLORDropListeners();
+    }
+
+    function addLORDropListeners(){
+      const drops = [document.getElementById("lorPool"), document.getElementById("lorBuild")];
+      drops.forEach(zone => {
+        zone.addEventListener("dragover", (e)=>{ e.preventDefault(); zone.classList.add("drag-over"); });
+        zone.addEventListener("dragleave", ()=> zone.classList.remove("drag-over"));
+        zone.addEventListener("drop", (e)=>{
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const dragging = document.querySelector(".lor-tile.dragging");
+          if(dragging) zone.appendChild(dragging);
+        });
+      });
+    }
+
+    function showLORHint(){
+      if(!lorState) return;
+      lorState.hintShown = true;
+      updateLanguage(true);
+      if(!document.getElementById("lorHintText").textContent){
+        document.getElementById("lorHintText").textContent = uiStrings[currentLanguage].lor_hint_default;
+      }
+    }
+
+    function checkLORPuzzle(){
+      if(!lorState) return;
+      const puzzle = lorPuzzles[lorState.puzzleIndex];
+      const build = document.getElementById("lorBuild");
+      const ids = Array.from(build.querySelectorAll(".lor-tile")).map(el => el.dataset.id);
+
+      const result = document.getElementById("lorResult");
+      if(ids.length !== puzzle.correctOrder.length){
+        result.textContent = (currentLanguage === "en")
+          ? "Place ALL tiles in the Build area before checking."
+          : "Coloca TODAS las piezas en el área de Construcción antes de revisar.";
+        result.className = "lor-result incorrect";
+        return;
+      }
+
+      const ok = ids.every((id, i) => id === puzzle.correctOrder[i]);
+      if(ok){
+        result.textContent = uiStrings[currentLanguage].lor_correct;
+        result.className = "lor-result correct";
+      } else {
+        result.textContent = uiStrings[currentLanguage].lor_incorrect;
+        result.className = "lor-result incorrect";
+        const tiles = build.querySelectorAll(".lor-tile");
+        tiles.forEach((tile, i) => {
+          tile.style.backgroundColor = (tile.dataset.id === puzzle.correctOrder[i]) ? "var(--ok-bg)" : "var(--bad-bg)";
+        });
+      }
+    }
+
+    const synth = window.speechSynthesis;
+    let voices = [];
+    function loadVoices(){ voices = synth.getVoices(); }
+    loadVoices();
+    if(synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
+
+    function speak(text, lang){
+      if(!synth) return;
+      if(synth.speaking) synth.cancel();
+
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || "es-ES";
+      u.rate = 0.92;
+
+      const langPrefix = (lang || "").slice(0,2).toLowerCase();
+      let best = voices.find(v => v.lang.toLowerCase().startsWith(langPrefix) && v.name.includes("Google"));
+      if(!best) best = voices.find(v => v.lang.toLowerCase().startsWith(langPrefix));
+      if(best) u.voice = best;
+
+      synth.speak(u);
+    }
+
+    function shuffleArray(arr){
+      const a = [...arr];
+      for(let i = a.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+  </script>
+
+</body>
+</html>
